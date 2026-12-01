@@ -39,13 +39,20 @@ Black Magic is a small, self contained React application. There is no router, no
 
 ## Live experience
 
-The interaction is driven by one calculation, encapsulated in the `PointerTracker` class. On every pointer or touch move, `PointerTracker` measures how close the cursor is to the center of the viewport and turns that distance into an eased value between zero and one. That value:
+The interaction is driven by one calculation, encapsulated in the `PointerTracker` class. On every pointer move, `PointerTracker` measures how close the cursor is to the center of the viewport and turns that distance into an eased value between zero and one. That value:
 
 1. Spreads or gathers the twenty four mosaic tiles, as though a figure is surfacing from water.
 2. Deepens or lifts the background tone, so the whole page breathes with the motion.
 3. Triggers a soft, slow glow once the tiles are fully aligned.
 
 On load, the header, footer, and mosaic fade up out of black with a slow, critically damped easing curve rather than sliding or bouncing into place, echoing the way the source photograph itself emerges from darkness.
+
+## Touch and full screen on phones
+
+- All input goes through Pointer Events (`onPointerDown` / `onPointerMove`) on the mosaic surface, which has `touch-action: none`, so iOS Safari streams finger moves instead of taking the drag over as a page scroll. Samples are coalesced to one update per animation frame.
+- The page is pinned with `position: fixed; inset: 0`, uses `viewport-fit=cover`, and pads the header and footer with `env(safe-area-inset-*)`.
+- The mosaic size is computed in whole pixels from the visible surface (`MosaicGrid.fitTileSize`), so it fills a phone screen and follows rotation.
+- Safari cannot hide its toolbars inside a normal tab. For a true full screen experience, use Share, then Add to Home Screen; the page then launches standalone with the status bar overlaid.
 
 ## Architecture
 

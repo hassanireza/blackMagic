@@ -8,22 +8,26 @@ export const Modal = styled.div`
   box-sizing: border-box;
   padding: 60px;
   max-width: 800px;
-  width: calc(100vw - 60px);
+  width: calc(100% - 60px);
+  max-height: calc(100% - 32px - var(--sat) - var(--sab));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   z-index: 3;
 
   @media (max-width: 700px) {
     padding: 30px;
-    width: calc(100vw - 30px);
+    width: calc(100% - 30px);
   }
 `
 
 export const BG = styled.div`
   background: rgba(10, 10, 12, 0.7);
   cursor: pointer;
-  height: 100vh;
-  height: 100dvh;
   position: fixed;
-  width: 100vw;
+  inset: 0;
+  touch-action: none;
   z-index: 2;
 `
 

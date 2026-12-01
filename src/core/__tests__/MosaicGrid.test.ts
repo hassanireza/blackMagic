@@ -19,4 +19,23 @@ describe('MosaicGrid', () => {
       expect(typeof drift.driftY).toBe('number')
     })
   })
+
+  it('fits the mosaic to the width of a portrait phone in whole pixels', () => {
+    const grid = new MosaicGrid(4, 6)
+    const tile = grid.fitTileSize({ width: 390, height: 844 })
+    expect(Number.isInteger(tile)).toBe(true)
+    expect(tile * 4).toBeLessThanOrEqual(390 - 32)
+    expect(tile).toBeGreaterThan(80)
+  })
+
+  it('is limited by height on short screens and capped on large ones', () => {
+    const grid = new MosaicGrid(4, 6)
+    expect(grid.fitTileSize({ width: 360, height: 640 })).toBeLessThan(80)
+    expect(grid.fitTileSize({ width: 1920, height: 1080 })).toBe(100)
+  })
+
+  it('never returns less than the minimum tile size', () => {
+    const grid = new MosaicGrid(4, 6)
+    expect(grid.fitTileSize({ width: 100, height: 100 })).toBe(32)
+  })
 })

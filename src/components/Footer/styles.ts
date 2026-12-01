@@ -6,14 +6,14 @@ export const Footer = styled.footer`
   align-items: flex-end;
   bottom: 0;
   justify-content: space-between;
-  padding: 28px 40px;
+  padding: 28px calc(40px + var(--sar)) calc(28px + var(--sab)) calc(40px + var(--sal));
 
   @media (max-width: 900px) {
-    padding: 22px 28px;
+    padding: 22px calc(28px + var(--sar)) calc(22px + var(--sab)) calc(28px + var(--sal));
   }
 
   @media (max-width: 480px) {
-    padding: 16px 18px;
+    padding: 16px calc(18px + var(--sar)) calc(16px + var(--sab)) calc(18px + var(--sal));
   }
 `
 

@@ -21,4 +21,16 @@ describe('PointerTracker', () => {
     const linearHalfway = tracker.calculate({ x: 250, y: 200 }, viewport)
     expect(linearHalfway).toBeLessThan(0.5)
   })
+
+  it('clamps points that fall outside the measured surface to 1', () => {
+    const tracker = new PointerTracker(3)
+    const result = tracker.calculate({ x: -400, y: 1600 }, viewport)
+    expect(result).toBe(1)
+  })
+
+  it('treats pointer events the same as mouse events', () => {
+    const tracker = new PointerTracker(3)
+    const point = { clientX: 123, clientY: 456 }
+    expect(tracker.fromPointerEvent(point, viewport)).toBe(tracker.fromMouseEvent(point, viewport))
+  })
 })
