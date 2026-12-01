@@ -9,7 +9,9 @@ interface TileStyleProps {
 
 export const Tile = styled.div.attrs<TileStyleProps>(({ $movedX, $movedY }) => ({
   style: {
-    transform: `translate(${$movedX}px, ${$movedY}px)`
+    // Drift is authored for a 100px tile; express it in tile units so it
+    // scales with --tile and stays on screen on phones.
+    transform: `translate(calc(var(--tile) * ${($movedX / 100).toFixed(4)}), calc(var(--tile) * ${($movedY / 100).toFixed(4)}))`
   }
 }))<TileStyleProps>`
   background-image: url(${import.meta.env.BASE_URL}image.webp);
@@ -18,5 +20,7 @@ export const Tile = styled.div.attrs<TileStyleProps>(({ $movedX, $movedY }) => (
   height: var(--tile);
   width: var(--tile);
   position: relative;
+  will-change: transform;
+  pointer-events: none;
   transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 `
