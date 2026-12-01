@@ -3,6 +3,11 @@ export interface Point {
   y: number
 }
 
+export interface Size {
+  width: number
+  height: number
+}
+
 /**
  * PointerTracker turns raw pointer or touch coordinates into a normalized,
  * eased "closeness to center" value between 0 and 1. This value drives the
@@ -21,25 +26,33 @@ export class PointerTracker {
 
   /**
    * Returns an eased distance in the range [0, 1], where 0 means the pointer
-   * sits exactly at the viewport center and 1 means it is at the furthest
-   * possible corner.
+   * sits exactly at the center of the surface and 1 means it is at (or
+   * beyond) the furthest corner. `point` must be relative to the same
+   * surface whose size is passed as `viewport`.
    */
-  public calculate(point: Point, viewport: { width: number; height: number }): number {
+  public calculate(point: Point, viewport: Size): number {
     const center: Point = { x: viewport.width / 2, y: viewport.height / 2 }
     const maxHypot = Math.hypot(center.x, center.y)
     const hypot = Math.hypot(center.x - point.x, center.y - point.y)
 
     if (maxHypot === 0) return 0
 
-    const normalized = hypot / maxHypot
+    // Touch coordinates can land marginally outside the measured surface
+    // while the mobile browser toolbars animate, so clamp to [0, 1].
+    const normalized = Math.min(1, Math.max(0, hypot / maxHypot))
     return this.easing(normalized)
   }
 
-  public fromMouseEvent(event: { clientX: number; clientY: number }, viewport: { width: number; height: number }): number {
+  public fromMouseEvent(event: { clientX: number; clientY: number }, viewport: Size): number {
     return this.calculate({ x: event.clientX, y: event.clientY }, viewport)
   }
 
-  public fromTouchEvent(touch: { clientX: number; clientY: number }, viewport: { width: number; height: number }): number {
+  public fromTouchEvent(touch: { clientX: number; clientY: number }, viewport: Size): number {
     return this.calculate({ x: touch.clientX, y: touch.clientY }, viewport)
+  }
+
+  /** Mouse, touch and pen all arrive as pointer events. */
+  public fromPointerEvent(event: { clientX: number; clientY: number }, viewport: Size): number {
+    return this.calculate({ x: event.clientX, y: event.clientY }, viewport)
   }
 }
